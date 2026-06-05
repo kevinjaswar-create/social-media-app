@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — Pulse</title>
+  <link rel="stylesheet" href="../frontend/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>">
+  <style>
+    /* Additional auth page decorations */
+    .auth-decor {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .auth-decor-1 {
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(245,166,35,0.05), transparent 70%);
+      bottom: -100px; left: -100px;
+    }
+    .auth-decor-2 {
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, rgba(91,156,245,0.04), transparent 70%);
+      top: 50px; right: 20px;
+    }
+    .input-wrap { position: relative; }
+    .input-wrap .form-input { padding-right: 42px; }
+    .toggle-password {
+      position: absolute;
+      right: 12px; top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      cursor: pointer;
+      background: none; border: none;
+      padding: 4px;
+      transition: color var(--transition);
+    }
+    .toggle-password:hover { color: var(--accent); }
+    .toggle-password svg { width: 16px; height: 16px; display: block; }
+    .divider-or {
+      display: flex; align-items: center; gap: 12px;
+      margin: 20px 0; color: var(--text-muted); font-size: 12px;
+    }
+    .divider-or::before, .divider-or::after {
+      content: ''; flex: 1; height: 1px; background: var(--border);
+    }
+  </style>
+</head>
+<body data-page="login">
+<div class="toast-container"></div>
+
+<div class="auth-page">
+  <div class="auth-decor auth-decor-1"></div>
+  <div class="auth-decor auth-decor-2"></div>
+
+  <div class="auth-card">
+    <div class="auth-logo">Pulse</div>
+    <p class="auth-tagline">Stay connected with the people you care about.</p>
+
+    <h2 class="auth-title">Sign in to your account</h2>
+
+    <form id="loginForm" novalidate>
+      <div class="form-group">
+        <label class="form-label" for="email">Email</label>
+        <input
+          type="email"
+          class="form-input"
+          id="email"
+          placeholder="you@example.com"
+          autocomplete="email"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="password">Password</label>
+        <div class="input-wrap">
+          <input
+            type="password"
+            class="form-input"
+            id="password"
+            placeholder="••••••••"
+            autocomplete="current-password"
+            required
+          >
+          <button type="button" class="toggle-password" onclick="togglePw('password', this)" title="Show/Hide password">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="errorMsg" class="form-error"></div>
+
+      <button
+        type="submit"
+        class="btn btn-primary btn-full"
+        id="submitBtn"
+        data-label="Sign In"
+        style="margin-top:8px;padding:13px;"
+      >Sign In</button>
+    </form>
+
+    <div class="divider-or">or</div>
+
+    <div class="auth-link">
+      Don't have an account? <a href="register.html">Create one free →</a>
+    </div>
+  </div>
+</div>
+
+<script src="../frontend/js/api.js"></script>
+<script src="../frontend/js/auth.js"></script>
+<script>
+  function togglePw(id, btn) {
+    const input = document.getElementById(id);
+    const isText = input.type === 'text';
+    input.type = isText ? 'password' : 'text';
+    btn.innerHTML = isText
+      ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`
+      : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`;
+  }
+</script>
+</body>
+</html>
